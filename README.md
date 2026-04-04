@@ -4,7 +4,7 @@ Shared brain for all AI assets — agents, skills, and rules.
 
 Instead of copying the same files into every project, you define them once here and each project pulls only what it needs via symlinks.
 
-**ai-core is the brain. `assets.json` is the shopping list. `setup.py` does the shopping.**
+**ai-core is the brain. `assets.json` is the shopping list. `installer/setup.py` does the shopping.**
 
 ---
 
@@ -30,7 +30,8 @@ ai-core/
 │   ├── agents/<name>/AGENT.md     — isolated specialist agents
 │   ├── skills/<name>/SKILL.md     — named workflows Claude can execute
 │   └── rules/<name>.md            — persistent instructions, optionally path-scoped
-└── setup.py                       — symlink installer
+└── installer/
+    └── setup.py                   — symlink installer
 ```
 
 ---
@@ -59,7 +60,7 @@ List the assets you want from `ai-core`:
 **2. Run `setup.py`**
 
 ```bash
-python /path/to/ai-core/setup.py /path/to/my-project
+python /path/to/ai-core/installer/setup.py /path/to/my-project
 ```
 
 Symlinks are created under `.claude/` matching the same paths as in `ai-core/.claude/`. Re-running updates existing symlinks safely.
@@ -89,7 +90,7 @@ my-project/
         └── api-standards.md              → ai-core/.claude/rules/api-standards.md
 ```
 
-**ai-core is the brain. `assets.json` is the shopping list. `setup.py` does the shopping.**
+**ai-core is the brain. `assets.json` is the shopping list. `installer/setup.py` does the shopping.**
 
 ---
 
